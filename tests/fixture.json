@@ -1,0 +1,39 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "12가3456"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/hipass_unpaid": {
+      "result": {
+        "car_no": "12가3456",
+        "unpaid_target": true,
+        "unpaid_count": 2,
+        "checked_at": "2026-10-20T00:30:00.000Z"
+      },
+      "cost": 60
+    }
+  },
+  "expect": {
+    "미납 대상": "Y",
+    "미납 건수": 2
+  },
+  "expectedRows": [
+    {
+      "입력값": "12가3456",
+      "미납 대상": "Y",
+      "미납 건수": 2,
+      "확인 시각": "2026-10-20T00:30:00.000Z",
+      "처리상태": "완료",
+      "플래그": "미납 있음"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/hipass_unpaid"
+  ],
+  "expectedFirstParams": {
+    "car_no": "12가3456"
+  }
+}

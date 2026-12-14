@@ -1,0 +1,66 @@
+{
+  "id": "apick-toll-unpaid-check",
+  "bin": "toll-unpaid-check",
+  "title": "통행료 미납 차량 점검",
+  "description": "차량번호 목록의 고속도로 통행료 미납 대상 여부와 건수를 점검합니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "carno"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/hipass_unpaid",
+      "params": {
+        "car_no": "{input}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "미납 대상",
+      "path": [
+        "result.unpaid_target"
+      ],
+      "fmt": "yn"
+    },
+    {
+      "name": "미납 건수",
+      "path": [
+        "result.unpaid_count"
+      ],
+      "fmt": "num"
+    },
+    {
+      "name": "확인 시각",
+      "path": [
+        "result.checked_at"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "label": "미납 있음",
+      "when": [
+        {
+          "col": "미납 대상",
+          "op": "eq",
+          "value": "Y"
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "type": "flagged",
+      "title": "미납 차량"
+    },
+    {
+      "type": "sum",
+      "col": "미납 건수",
+      "title": "미납 건수 합계"
+    }
+  ]
+}
